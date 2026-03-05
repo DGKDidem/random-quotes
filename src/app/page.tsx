@@ -1,27 +1,33 @@
 "use client";
 
-import { useState } from "react";
-import { quotes as initialQuotes } from "../quotes";
+import { useQuotes } from "../context/QuotesContext";
+import { useTheme } from "../context/ThemeContext";
 import QuoteCard from "../components/QuoteCard";
 
 export default function Home() {
-  const [quotes, setQuotes] = useState(initialQuotes);
+  const { quotes, currentQuoteIndex, handleLike, handleNextQuote } =
+    useQuotes();
 
-  const handleLike = (index: number) => {
-    const updatedQuotes = [...quotes];
-    updatedQuotes[index].likeCount += 1;
-    setQuotes(updatedQuotes);
-  };
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <div>
-      {quotes.map((q, index) => (
-        <QuoteCard
-          key={index}
-          quoteData={q}
-          onLike={() => handleLike(index)}
-        />
-      ))}
+    <div className="p-6">
+      <button
+  onClick={toggleTheme}
+  className="mt-4 border border-gray-500 px-4 py-2 rounded"
+>
+
+
+        Switch to {theme === "light" ? "Dark" : "Light"} Mode
+      </button>
+
+      <QuoteCard
+        quoteData={quotes[currentQuoteIndex]}
+        onLike={handleLike}
+      />
+      <button onClick={handleNextQuote} className="mt-4 border px-4 py-2">
+        Next Quote
+      </button>
     </div>
   );
 }
