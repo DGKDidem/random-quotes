@@ -1,40 +1,19 @@
 "use client";
 
-import { useState } from "react";
-import { quotes as initialQuotes } from "../quotes";
+import { useQuotes } from "../context/QuotesContext";
+import { useTheme } from "../context/ThemeContext";
 import QuoteCard from "../components/QuoteCard";
 import Link from "next/link";
 
 export default function Home() {
-<<<<<<< Updated upstream
-  const [quotes, setQuotes] = useState(initialQuotes);
-
-  const handleLike = (index: number) => {
-    const updatedQuotes = [...quotes];
-    updatedQuotes[index].likeCount += 1;
-    setQuotes(updatedQuotes);
-  };
-=======
   const { quotes, currentQuoteIndex, handleLike, handleNextQuote } = useQuotes();
   const { theme, toggleTheme } = useTheme();
->>>>>>> Stashed changes
 
   if (!quotes || quotes.length === 0) {
     return <div className="min-h-screen flex items-center justify-center dark:bg-slate-900 dark:text-white">Loading...</div>;
   }
 
   return (
-<<<<<<< Updated upstream
-    <div>
-      {quotes.map((q, index) => (
-        <QuoteCard
-          key={index}
-          quoteData={q}
-          onLike={() => handleLike(index)}
-        />
-      ))}
-    </div>
-=======
     <main className="min-h-screen bg-gray-50 dark:bg-slate-900 transition-colors duration-500 flex flex-col items-center p-4 sm:p-8">
       {/* Üst Menü: Tema ve Login Linki */}
       <header className="w-full max-w-2xl flex justify-between items-center mb-12">
@@ -67,6 +46,5 @@ export default function Home() {
         </button>
       </div>
     </main>
->>>>>>> Stashed changes
   );
 }
