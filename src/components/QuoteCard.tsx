@@ -1,28 +1,35 @@
-"use client";
-import React from "react";
+import { Quote } from "../quotes";
 
-export default function QuoteCard({ quoteData, onLike }: any) {
-  if (!quoteData) return null;
+interface QuoteCardProps {
+  quoteData: Quote;
+  onLike: () => void;
+}
 
+export default function QuoteCard({ quoteData, onLike }: QuoteCardProps) {
   return (
-    <div className="w-full bg-white dark:bg-slate-800 p-8 sm:p-12 rounded-[2rem] shadow-2xl border border-gray-100 dark:border-slate-700 transition-all duration-300">
-      <p className="text-2xl sm:text-3xl font-serif italic text-gray-800 dark:text-slate-100 mb-6 leading-relaxed">
-        "{quoteData.text}"
-      </p>
-      <div className="flex flex-col gap-4 border-t border-gray-100 dark:border-slate-700 pt-6">
-        <div className="flex justify-between items-center">
-          <span className="text-gray-600 dark:text-slate-400 font-medium">— {quoteData.author}</span>
-          <div className="flex items-center gap-4">
-            <span className="text-sm font-bold text-red-500 bg-red-50 dark:bg-red-900/20 px-3 py-1 rounded-full">
-              {quoteData.likes} Likes
+    <div className="w-full max-w-md p-8 rounded-3xl bg-white dark:bg-slate-800 shadow-2xl border border-gray-100 dark:border-slate-700 transition-all transform hover:scale-[1.01]">
+      <div className="relative">
+        {/* Tırnak İşareti Süslemesi */}
+        <span className="absolute -top-4 -left-2 text-6xl text-blue-500/20 font-serif">“</span>
+        
+        <p className="text-2xl font-medium text-gray-800 dark:text-gray-100 leading-relaxed mb-6 italic">
+          {quoteData.quote}
+        </p>
+        
+        <div className="flex justify-between items-center pt-6 border-t border-gray-100 dark:border-slate-700">
+          <span className="text-sm font-semibold text-gray-500 dark:text-gray-400 tracking-wide uppercase">
+            — {quoteData.author}
+          </span>
+          
+          <button 
+            onClick={onLike}
+            className="group flex items-center space-x-2 bg-pink-50 dark:bg-pink-900/20 px-4 py-2 rounded-full hover:bg-pink-100 dark:hover:bg-pink-900/40 transition-colors"
+          >
+            <span className="text-pink-500 group-hover:scale-125 transition-transform">❤️</span>
+            <span className="font-bold text-pink-600 dark:text-pink-400">
+              {quoteData.likeCount}
             </span>
-            <button
-              onClick={() => onLike(quoteData.id)}
-              className="p-3 rounded-full hover:bg-red-100 dark:hover:bg-red-900/40 transition-transform active:scale-125"
-            >
-              ❤️
-            </button>
-          </div>
+          </button>
         </div>
       </div>
     </div>
